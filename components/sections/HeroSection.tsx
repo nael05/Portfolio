@@ -54,7 +54,7 @@ export function HeroSection() {
                     fontSize: "clamp(2.5rem, 6vw, 4.5rem)",
                   }}
                 >
-                  {lang === 'en' ? "Hi, I'm" : "Salut, je suis"}{" "}
+                  {lang === 'en' ? "Hello, I'm" : "Bonjour, je suis"}{" "}
                   <span className="gradient-text">Naël</span>
                   <br />
                   <span className="text-stroke opacity-60">Morellon</span>
