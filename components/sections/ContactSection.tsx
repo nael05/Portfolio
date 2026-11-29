@@ -11,6 +11,7 @@ import {
   Copy,
   Check,
   Github,
+  Linkedin,
   Download,
   MapPin,
   Loader2,
@@ -339,6 +340,16 @@ export function ContactSection() {
                   >
                     <Github size={20} className="text-accent-blue" />
                     <span className="font-medium">GitHub</span>
+                  </a>
+
+                  <a
+                    href={profile.identity.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="card !rounded-3xl flex items-center gap-3 hover:border-accent-cyan/30 transition-colors"
+                  >
+                    <Linkedin size={20} className="text-accent-cyan" />
+                    <span className="font-medium">LinkedIn</span>
                   </a>
 
                   <a

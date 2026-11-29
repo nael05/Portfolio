@@ -8,6 +8,7 @@ export type Profile = {
     email: string;
     github: string;
     githubUsername: string;
+    linkedin: string;
   };
   bio: string;
   education: Array<{
@@ -23,6 +24,7 @@ export type Profile = {
     location: string;
     period: string;
     description: string;
+    details?: string[];
     current?: boolean;
     highlight?: boolean;
   }>;
@@ -71,8 +73,9 @@ const profileFr: Profile = {
     email: "nael.mrl@icloud.com",
     github: "https://github.com/nael05",
     githubUsername: "nael05",
+    linkedin: "https://www.linkedin.com/in/na%C3%ABl-morellon",
   },
-  bio: "Actuellement en 2e année d'informatique, je souhaite m'orienter vers la Data tout en restant curieux des sujets liés à la cybersécurité et à l'infrastructure. Avec des bases solides acquises depuis le lycée (Python, SQL, JavaScript), je recherche activement un stage de 5 semaines (entre le 31 mai et le 31 août 2027) ainsi qu'une alternance à partir de septembre 2027 dans le domaine de la Data, afin d'apprendre sur le terrain et de gagner en expérience pratique.",
+  bio: "Actuellement en 2e année d'informatique, je souhaite m'orienter vers la Data tout en restant curieux des sujets liés à la cybersécurité et à l'infrastructure. Avec des bases solides acquises depuis le lycée en spécialité NSI (Python, SQL, JavaScript), je recherche activement un stage de 5 semaines (entre le 31 mai et le 31 août 2027) évoluant vers une alternance à partir de septembre 2027 dans le domaine de la Data, afin d'apprendre sur le terrain et de gagner en expérience pratique.",
   education: [
     {
       title: "Bachelor Informatique",
@@ -96,14 +99,22 @@ const profileFr: Profile = {
       location: "Tessancourt (78)",
       period: "Depuis sept. 2026",
       description: "",
+      details: [
+        "Travail en équipe dans un environnement à rythme soutenu et gestion des priorités lors des pics d'affluence.",
+        "Application rigoureuse des procédures qualité, d'hygiène et de sécurité.",
+      ],
       current: true,
     },
     {
       title: "Lancement de ma micro-entreprise",
-      company: "NM Web Studio",
+      company: "NM Web Studio France",
       location: "France",
       period: "Depuis janv. 2026",
-      description: "Création de sites web et de SaaS.",
+      description: "Création de sites web et d'applications SaaS.",
+      details: [
+        "Conception, développement et déploiement de solutions web métiers et de bases de données.",
+        "Recueil des besoins clients et gestion de projet de bout en bout.",
+      ],
       current: true,
       highlight: true,
     },
@@ -119,14 +130,8 @@ const profileFr: Profile = {
       company: "Add-On Consulting",
       location: "Vigny (95)",
       period: "Févr. 2018",
-      description: "Stage en entreprise proposant des services et solutions informatiques.",
-    },
-    {
-      title: "Jardinage et travaux divers",
-      company: "Particuliers",
-      location: "Seraincourt (95)",
-      period: "Depuis 2018",
-      description: "",
+      description:
+        "Stage en entreprise proposant des services et solutions informatiques.",
     },
   ],
   engagements: [
@@ -164,17 +169,18 @@ const profileFr: Profile = {
   skills: {
     hard_skills: {
       ai: [
-        "Vibe coding",
+        "Prompt engineering",
+        "Structuration de requêtes",
         "ChatGPT",
         "Claude",
         "Gemini",
-        "Agents autonomes",
       ],
       programming: {
         solid: ["Python", "SQL", "HTML", "CSS"],
         basics: ["Go", "JavaScript", "Java", "React/TypeScript", "C"],
       },
       tools: [
+        "Linux & Windows Server (notions)",
         "Tinkercad",
         "Visual Studio Code",
         "Suite Office",
@@ -194,8 +200,8 @@ const profileFr: Profile = {
     ]
   },
   languages: [
-    { language: "Anglais", level: "A2", percentage: 35 },
-    { language: "Espagnol", level: "A1", percentage: 20 },
+    { language: "Anglais", level: "Technique (IT)", percentage: 55 },
+    { language: "Espagnol", level: "Notions", percentage: 25 },
   ],
   interests: [
     { name: "Musculation", detail: "Depuis 1 an", icon: "Dumbbell" },
@@ -246,7 +252,7 @@ const profileEn: Profile = {
     title: "Computer Science Student (B2) · Internship to Work-Study (Data)",
     drivingLicense: "B License (Car)",
   },
-  bio: "Currently in my 2nd year of Computer Science, I aim to specialize in Data while maintaining a strong interest in cybersecurity and infrastructure. Building on a solid foundation acquired in high school (Python, SQL, JavaScript), I am actively seeking a 5-week internship (between May 31 and August 31, 2027) followed by a work-study program starting in September 2027 in the Data field, to gain practical, hands-on experience.",
+  bio: "Currently in my 2nd year of Computer Science, I aim to specialize in Data while maintaining a strong interest in cybersecurity and infrastructure. Building on a solid foundation acquired in high school with a Computer Science (NSI) major (Python, SQL, JavaScript), I am actively seeking a 5-week internship (between May 31 and August 31, 2027) leading to a work-study program starting in September 2027 in the Data field, to gain practical, hands-on experience.",
   education: [
     {
       title: "Bachelor in Computer Science",
@@ -270,14 +276,22 @@ const profileEn: Profile = {
       location: "Tessancourt (78)",
       period: "Since Sept. 2026",
       description: "",
+      details: [
+        "Teamwork in a fast-paced environment and priority management during peak hours.",
+        "Strict adherence to quality, hygiene, and safety procedures.",
+      ],
       current: true,
     },
     {
       title: "Freelance Agency Launch",
-      company: "NM Web Studio",
+      company: "NM Web Studio France",
       location: "France",
       period: "Since Jan. 2026",
       description: "Creation of websites and SaaS platforms.",
+      details: [
+        "Design, development, and deployment of business web solutions and databases.",
+        "Client requirements gathering and end-to-end project management.",
+      ],
       current: true,
       highlight: true,
     },
@@ -294,13 +308,6 @@ const profileEn: Profile = {
       location: "Vigny (95)",
       period: "Feb. 2018",
       description: "Internship in an IT services and solutions company.",
-    },
-    {
-      title: "Gardening & Various Tasks",
-      company: "Private individuals",
-      location: "Seraincourt (95)",
-      period: "Since 2018",
-      description: "",
     },
   ],
   engagements: [
@@ -333,7 +340,22 @@ const profileEn: Profile = {
   skills: {
     hard_skills: {
       ...profileFr.skills.hard_skills,
-      ai: ["Vibe coding", "ChatGPT", "Claude", "Gemini", "Autonomous Agents"],
+      ai: [
+        "Prompt engineering",
+        "Query structuring",
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+      ],
+      tools: [
+        "Linux & Windows Server (basics)",
+        "Tinkercad",
+        "Visual Studio Code",
+        "Microsoft Office",
+        "VMware",
+        "Cisco Packet Tracer",
+        "3D Printing",
+      ],
     },
     soft_skills: [
       "Punctual",
@@ -346,8 +368,8 @@ const profileEn: Profile = {
     ]
   },
   languages: [
-    { language: "English", level: "A2", percentage: 35 },
-    { language: "Spanish", level: "A1", percentage: 20 },
+    { language: "English", level: "Technical (IT)", percentage: 55 },
+    { language: "Spanish", level: "Basics", percentage: 25 },
   ],
   interests: [
     { name: "Weightlifting", detail: "For 1 year", icon: "Dumbbell" },

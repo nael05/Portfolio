@@ -1,18 +1,23 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { getProfile } from "@/data/profile";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { Reveal } from "@/components/ui/Reveal";
 import { SpotlightCard } from "@/components/ui/SpotlightCard";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { staggerContainer, staggerItem } from "@/lib/motion";
-import { Briefcase } from "lucide-react";
+import { Briefcase, ChevronDown } from "lucide-react";
 
 export function ExperienceSection() {
   const { lang } = useLanguage();
   const profile = getProfile(lang);
   const containerRef = useRef<HTMLDivElement>(null);
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({});
+
+  const toggleExpand = (index: number) => {
+    setExpanded((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -111,6 +116,58 @@ export function ExperienceSection() {
                           <p className="text-secondary text-sm leading-relaxed">
                             {exp.description}
                           </p>
+                        )}
+
+                        {exp.details && exp.details.length > 0 && (
+                          <div>
+                            <button
+                              type="button"
+                              onClick={() => toggleExpand(i)}
+                              aria-expanded={!!expanded[i]}
+                              className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-cyan hover:text-accent-blue transition-colors"
+                            >
+                              <span>
+                                {expanded[i]
+                                  ? lang === "en"
+                                    ? "Hide details"
+                                    : "Masquer les détails"
+                                  : lang === "en"
+                                    ? "View details"
+                                    : "Voir les détails"}
+                              </span>
+                              <motion.span
+                                animate={{ rotate: expanded[i] ? 180 : 0 }}
+                                transition={{ type: "spring", stiffness: 260, damping: 25 }}
+                                className="inline-flex"
+                              >
+                                <ChevronDown size={14} />
+                              </motion.span>
+                            </button>
+
+                            <AnimatePresence initial={false}>
+                              {expanded[i] && (
+                                <motion.ul
+                                  initial={{ height: 0, opacity: 0 }}
+                                  animate={{ height: "auto", opacity: 1 }}
+                                  exit={{ height: 0, opacity: 0 }}
+                                  transition={{
+                                    height: { type: "spring", stiffness: 140, damping: 22 },
+                                    opacity: { duration: 0.2 },
+                                  }}
+                                  className="overflow-hidden mt-3 space-y-2 border-l-2 border-accent-cyan/30 pl-3"
+                                >
+                                  {exp.details.map((detail, dIdx) => (
+                                    <li
+                                      key={dIdx}
+                                      className="text-secondary text-xs md:text-sm leading-relaxed"
+                                    >
+                                      {detail}
+                                    </li>
+                                  ))}
+                                </motion.ul>
+                              )}
+                            </AnimatePresence>
+                          </div>
                         )}
                         
                         {exp.current && (
