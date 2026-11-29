@@ -73,7 +73,7 @@ const profileFr: Profile = {
     email: "nael.mrl@icloud.com",
     github: "https://github.com/nael05",
     githubUsername: "nael05",
-    linkedin: "https://www.linkedin.com/in/na%C3%ABl-morellon",
+    linkedin: "https://www.linkedin.com/in/nael-morellon",
   },
   bio: "Actuellement en 2e année d'informatique, je souhaite m'orienter vers la Data tout en restant curieux des sujets liés à la cybersécurité et à l'infrastructure. Avec des bases solides acquises depuis le lycée en spécialité NSI (Python, SQL, JavaScript), je recherche activement un stage de 5 semaines (entre le 31 mai et le 31 août 2027) évoluant vers une alternance à partir de septembre 2027 dans le domaine de la Data, afin d'apprendre sur le terrain et de gagner en expérience pratique.",
   education: [
